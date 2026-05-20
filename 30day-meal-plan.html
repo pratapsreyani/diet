@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>30-Day Meal Plan — Weight Loss Journey</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --cream: #FAF7F2;
+  --warm-white: #FFFEF9;
+  --forest: #2D5016;
+  --sage: #7A9E5F;
+  --sage-light: #B5CFA0;
+  --sage-pale: #EBF3E4;
+  --terracotta: #C5622D;
+  --terracotta-light: #F0D5C3;
+  --gold: #C8A44A;
+  --gold-light: #F5EDD3;
+  --charcoal: #1C1C1A;
+  --mid: #5A5A52;
+  --light: #9A9A90;
+  --border: #E0DDD5;
+  --card-bg: #FFFFFF;
+  --shadow: 0 2px 20px rgba(45,80,22,0.08);
+  --shadow-lg: 0 8px 40px rgba(45,80,22,0.14);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--charcoal);
+  min-height: 100vh;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* HEADER */
+.header {
+  background: var(--forest);
+  color: white;
+  padding: 2rem 1.5rem 2.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.header::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 260px; height: 260px;
+  border-radius: 50%;
+  background: rgba(122,158,95,0.18);
+}
+.header::after {
+  content: '';
+  position: absolute;
+  bottom: -40px; left: 30%;
+  width: 160px; height: 160px;
+  border-radius: 50%;
+  background: rgba(200,164,74,0.12);
+}
+.header-inner { position: relative; z-index: 1; max-width: 960px; margin: 0 auto; }
+.header-tag {
+  display: inline-block;
+  background: rgba(181,207,160,0.25);
+  border: 1px solid rgba(181,207,160,0.4);
+  color: var(--sage-light);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 99px;
+  margin-bottom: 1rem;
+}
+.header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 6vw, 3rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 0.5rem;
+}
+.header h1 em { color: var(--gold); font-style: italic; }
+.header-sub { color: rgba(255,255,255,0.65); font-size: 14px; margin-bottom: 1.5rem; }
+
+.stat-strip {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+}
+.stat-chip {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 10px;
+  padding: 8px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.stat-chip .val { font-size: 18px; font-weight: 600; color: white; }
+.stat-chip .lbl { font-size: 11px; color: rgba(255,255,255,0.55); letter-spacing: 0.05em; }
+
+/* WEEK TABS */
+.week-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 0 1rem;
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+.week-nav::-webkit-scrollbar { display: none; }
+.week-btn {
+  flex-shrink: 0;
+  padding: 14px 20px;
+  border: none;
+  background: transparent;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--light);
+  cursor: pointer;
+  border-bottom: 2.5px solid transparent;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.week-btn.active {
+  color: var(--forest);
+  border-bottom-color: var(--sage);
+  font-weight: 600;
+}
+.week-btn:hover:not(.active) { color: var(--mid); }
+
+/* MAIN */
+.main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+
+/* WEEK LABEL */
+.week-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0.5rem 0 1.25rem;
+}
+.week-label h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  color: var(--forest);
+}
+.week-label .week-desc { font-size: 13px; color: var(--light); }
+
+/* DAY CARD */
+.day-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  margin-bottom: 1rem;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: box-shadow 0.2s;
+}
+.day-card:hover { box-shadow: var(--shadow-lg); }
+
+.day-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  cursor: pointer;
+  user-select: none;
+  background: var(--warm-white);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+.day-card.open .day-header { border-bottom-color: var(--border); }
+.day-header-left { display: flex; align-items: center; gap: 12px; }
+.day-num {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: var(--sage-pale);
+  color: var(--forest);
+  font-weight: 700;
+  font-size: 13px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.day-name { font-weight: 600; font-size: 14px; color: var(--charcoal); }
+.day-theme { font-size: 12px; color: var(--light); margin-top: 1px; }
+.day-macro-row { display: flex; gap: 8px; align-items: center; }
+.macro-pill {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 8px;
+  border-radius: 99px;
+}
+.mp-cal { background: var(--sage-pale); color: var(--forest); }
+.mp-p { background: #E8F4FD; color: #1A5C8A; }
+.mp-c { background: var(--gold-light); color: #7A5A10; }
+.mp-f { background: var(--terracotta-light); color: #8A3010; }
+.chevron {
+  font-size: 18px;
+  color: var(--light);
+  transition: transform 0.25s;
+  flex-shrink: 0;
+}
+.day-card.open .chevron { transform: rotate(180deg); }
+
+/* MEALS */
+.day-body { display: none; padding: 16px; }
+.day-card.open .day-body { display: block; }
+
+.meals-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.meal-box {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 13px;
+  background: var(--cream);
+}
+.meal-type-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--light);
+  margin-bottom: 4px;
+}
+.meal-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--charcoal);
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+.meal-items {
+  font-size: 12.5px;
+  color: var(--mid);
+  line-height: 1.65;
+  margin-bottom: 8px;
+}
+.meal-cal-tag {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--forest);
+  background: var(--sage-pale);
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 99px;
+}
+.meal-macro-row {
+  display: flex; gap: 5px; margin-top: 6px; flex-wrap: wrap;
+}
+.mm { font-size: 10px; padding: 2px 6px; border-radius: 5px; font-weight: 500; }
+.mm-p { background: #E8F4FD; color: #1A5C8A; }
+.mm-c { background: var(--gold-light); color: #7A5A10; }
+.mm-f { background: var(--terracotta-light); color: #8A3010; }
+
+/* RECIPE SECTION */
+.recipe-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--sage);
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 8px;
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: 'DM Sans', sans-serif;
+}
+.recipe-toggle:hover { color: var(--forest); }
+.recipe-box {
+  display: none;
+  margin-top: 10px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+}
+.recipe-box.open { display: block; }
+.recipe-step {
+  display: flex; gap: 10px; margin-bottom: 8px; align-items: flex-start;
+}
+.recipe-step:last-child { margin-bottom: 0; }
+.step-num {
+  flex-shrink: 0;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: var(--sage);
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+.step-text { font-size: 12.5px; color: var(--mid); line-height: 1.55; }
+
+/* SNACKS STRIP */
+.snacks-row {
+  display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px;
+}
+.snack-tag {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 12px;
+  color: var(--mid);
+}
+.snack-tag span { color: var(--light); font-size: 11px; margin-left: 4px; }
+
+/* DAILY MACRO BAR */
+.macro-summary {
+  background: linear-gradient(135deg, var(--forest), #3D6B20);
+  border-radius: 12px;
+  padding: 14px 16px;
+  color: white;
+  margin-top: 12px;
+  display: flex;
+  gap: 0;
+  align-items: stretch;
+}
+.macro-item {
+  flex: 1;
+  text-align: center;
+  padding: 0 8px;
+  border-right: 1px solid rgba(255,255,255,0.15);
+}
+.macro-item:last-child { border-right: none; }
+.macro-item .mval { font-size: 18px; font-weight: 700; }
+.macro-item .mlab { font-size: 10px; color: rgba(255,255,255,0.6); letter-spacing: 0.06em; margin-top: 2px; }
+.macro-item .munit { font-size: 11px; color: rgba(255,255,255,0.5); }
+
+/* TIP BOXES */
+.tip-box {
+  background: var(--gold-light);
+  border-left: 3px solid var(--gold);
+  border-radius: 0 10px 10px 0;
+  padding: 10px 14px;
+  font-size: 12.5px;
+  color: #5C4010;
+  margin-top: 10px;
+}
+
+/* WEEK SUMMARY CARD */
+.week-summary {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 1.5rem;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+.ws-icon { font-size: 28px; flex-shrink: 0; }
+.ws-text h3 { font-family: 'Playfair Display', serif; font-size: 15px; color: var(--forest); margin-bottom: 3px; }
+.ws-text p { font-size: 13px; color: var(--mid); line-height: 1.5; }
+
+/* HIDDEN WEEK SECTIONS */
+.week-section { display: none; }
+.week-section.active { display: block; }
+
+/* FOOTER */
+.footer {
+  background: var(--forest);
+  color: rgba(255,255,255,0.5);
+  text-align: center;
+  padding: 1.5rem;
+  font-size: 12px;
+}
+.footer strong { color: var(--sage-light); }
+
+/* PROGRESS DOTS */
+.progress-dots {
+  display: flex; gap: 4px; margin-bottom: 1rem; flex-wrap: wrap;
+}
+.prog-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--border);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.prog-dot.done { background: var(--sage); }
+.prog-dot.current { background: var(--gold); }
+
+@media (max-width: 600px) {
+  .meals-grid { grid-template-columns: 1fr; }
+  .stat-strip { gap: 8px; }
+  .macro-summary { gap: 0; }
+  .macro-item .mval { font-size: 15px; }
+  .day-macro-row { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="header-tag">🌿 Personalised Nutrition Plan</div>
+    <h1>Your 30-Day<br/><em>Weight Loss</em> Meal Plan</h1>
+    <div class="header-sub">Designed for a busy working woman · 66kg → 58kg · Age 24 · 5 ft · 3×/week gym</div>
+    <div class="stat-strip">
+      <div class="stat-chip"><div class="val">1,450</div><div class="lbl">Daily kcal</div></div>
+      <div class="stat-chip"><div class="val">~550</div><div class="lbl">Kcal deficit</div></div>
+      <div class="stat-chip"><div class="val">110g</div><div class="lbl">Daily protein</div></div>
+      <div class="stat-chip"><div class="val">8 kg</div><div class="lbl">Goal to lose</div></div>
+      <div class="stat-chip"><div class="val">7–9 wks</div><div class="lbl">Est. timeline</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="week-nav" id="weekNav">
+  <button class="week-btn active" onclick="showWeek(1,this)">Week 1</button>
+  <button class="week-btn" onclick="showWeek(2,this)">Week 2</button>
+  <button class="week-btn" onclick="showWeek(3,this)">Week 3</button>
+  <button class="week-btn" onclick="showWeek(4,this)">Week 4</button>
+</div>
+
+<div class="main" id="mainContent"></div>
+
+<div class="footer">
+  <strong>30-Day Weight Loss Meal Plan</strong> · 1,450 kcal/day · Designed for busy working women<br/>
+  Consult a registered dietitian before making significant dietary changes.
+</div>
+
+<script>
+const WEEKS = [
+  { title: "Week 1 — Foundation", desc: "Getting your body used to the deficit. Simple, familiar meals. No stress.", tip: "Prep brown rice and boiled eggs in bulk on Sunday to save weekday time." },
+  { title: "Week 2 — Building Routine", desc: "Adding more variety and protein. Your appetite is adjusting now.", tip: "Batch-cook dal or rajma on Sunday night. Refrigerate for up to 3 days." },
+  { title: "Week 3 — Momentum", desc: "You're past the hardest part. Energy should feel steadier now.", tip: "Increase water intake to 3L/day this week. Add lemon to your morning water." },
+  { title: "Week 4 — Finishing Strong", desc: "Final push. Keep portions consistent. Don't reward yourself with food.", tip: "Weigh yourself on Day 28 morning for your 4-week result. Expect 3–4 kg loss." },
+];
+
+const DAYS_DATA = [
+  // WEEK 1
+  { day:1, name:"Monday", theme:"High Protein Start", week:1,
+    breakfast:{ title:"Oats with Banana & Boiled Eggs", items:"½ cup rolled oats · 1 banana · 1 tsp honey · 2 boiled eggs", cal:380, p:22, c:48, f:10,
+      steps:["Boil 2 eggs in water for 8 min. Peel and set aside.","Boil 1 cup water, add ½ cup oats + pinch salt. Stir 5 min until thick.","Pour into bowl, top with sliced banana and drizzle honey. Eat eggs on the side."] },
+    lunch:{ title:"Grilled Chicken Rice Bowl + Aloo Beans Sabzi", items:"100g grilled chicken · ½ cup brown rice · Aloo + green beans sabzi", cal:430, p:38, c:42, f:12,
+      steps:["Rub chicken with lemon, pepper, salt, chilli. Cook in pan 4-5 min per side.","Heat 1 tsp oil, add cumin, onion, garlic. Add diced potato + chopped beans.","Add turmeric, chilli, coriander powder + 2 tbsp water. Cover and cook 10 min.","Serve rice in bowl, top with chicken slices, sabzi on side."] },
+    dinner:{ title:"Moong Dal + Zucchini Carrot Sabzi + 2 Rotis", items:"1 cup moong dal · zucchini + carrot sabzi · 2 small wheat rotis", cal:420, p:24, c:58, f:10,
+      steps:["Pressure cook dal with 2.5 cups water + turmeric for 2 whistles.","Heat oil, add cumin, onion, garlic, tomato. Cook 3 min. Add to dal. Simmer 3 min.","In same pan, stir-fry diced zucchini + carrot on high heat 7 min with spices.","Serve dal + sabzi + warm rotis."] },
+    snacks:["1 apple (80 kcal)","10 almonds (70 kcal)","1 cup buttermilk (60 kcal)"],
+    snackCal:210, totalCal:1440, totalP:110, totalC:142, totalF:40,
+    tip:"Boil eggs and cook oats the night before. Reheat oats in 90 seconds in the morning." },
+
+  { day:2, name:"Tuesday", theme:"Vegetarian Day", week:1,
+    breakfast:{ title:"Egg Spinach Scramble Wrap", items:"2 scrambled eggs + spinach · 1 multigrain chapati · ½ cup curd", cal:370, p:24, c:32, f:14,
+      steps:["Beat 2 eggs with salt and pepper. Add fresh or thawed spinach + chopped onion.","Heat ½ tsp oil in non-stick pan. Scramble eggs on medium until just cooked.","Warm chapati on gas flame 30 sec per side. Wrap eggs in chapati. Serve with curd."] },
+    lunch:{ title:"Paneer Bhurji + Brown Rice + Salad", items:"80g paneer bhurji · ½ cup brown rice · cucumber tomato salad", cal:450, p:26, c:44, f:18,
+      steps:["Heat 1 tsp oil. Add cumin, onion, garlic, capsicum. Sauté 3 min.","Add tomato, cook till soft. Add turmeric, chilli, garam masala, salt.","Add crumbled paneer. Mix and cook 2 min. Done.","Slice cucumber + tomato, add pinch salt + lemon. Serve with rice."] },
+    dinner:{ title:"Rajma + Brown Rice + Cucumber Raita", items:"¾ cup rajma curry · ½ cup brown rice · cucumber raita", cal:440, p:22, c:62, f:8,
+      steps:["Soak rajma overnight. Pressure cook 4-5 whistles until soft.","Heat oil, add cumin, onion, ginger-garlic. Add tomato + all spices. Cook well.","Add rajma + its water. Simmer 10 min until thick.","Mix curd + grated cucumber + pinch cumin. Serve everything together."] },
+    snacks:["Greek yogurt small (100 kcal)","1 orange (60 kcal)","Roasted chana handful (80 kcal)"],
+    snackCal:240, totalCal:1500, totalP:112, totalC:138, totalF:40,
+    tip:"Soak rajma every Tuesday night for Wednesday's lunch." },
+
+  { day:3, name:"Wednesday", theme:"South Indian Focus", week:1,
+    breakfast:{ title:"Idli + Sambar + Boiled Egg", items:"3 idlis (store-bought batter) · homemade sambar · 1 boiled egg · 1 tbsp chutney", cal:360, p:18, c:52, f:8,
+      steps:["Steam 3 idlis (microwave method: plate + water bowl below, cover, 3 min).","Heat oil, add mustard seeds, onion, tomato, drumstick. Add toor dal + sambar powder + tamarind + water. Simmer 10 min.","Serve idlis with sambar, chutney, and boiled egg on side."] },
+    lunch:{ title:"Grilled Fish + Palak Stir-fry + Roti", items:"120g grilled surmai/rohu · palak stir-fry · 1 roti", cal:390, p:36, c:28, f:14,
+      steps:["Marinate fish with lemon, turmeric, chilli, salt for 10 min (do this morning).","Cook fish in non-stick pan 4 min per side on medium-high. Don't move it.","Heat ½ tsp oil in same pan. Add sliced garlic + chilli flakes. Add spinach. Stir-fry 3 min.","Serve fish + palak + warmed roti."] },
+    dinner:{ title:"Clear Chicken Soup + 2 Rotis", items:"100g chicken · carrot + spinach soup · 2 small rotis", cal:410, p:34, c:38, f:10,
+      steps:["Add chicken pieces, onion, carrot, crushed garlic, ginger, pepper, salt to 2.5 cups water. Bring to boil.","Simmer covered 15 min until chicken is cooked and soft.","Add spinach and lemon juice. Stir and cook 1 min. Serve with rotis."] },
+    snacks:["1 banana (90 kcal)","2 rice cakes + peanut butter (140 kcal)"],
+    snackCal:230, totalCal:1390, totalP:114, totalC:118, totalF:32,
+    tip:"Wednesday is a gym day — eat a boiled egg or banana 1 hour before workout." },
+
+  { day:4, name:"Thursday", theme:"Iron-Rich Day", week:1,
+    breakfast:{ title:"Ragi Porridge with Nuts", items:"½ cup ragi flour cooked · 1 tsp jaggery · 8 cashews · 1 cup milk", cal:370, p:14, c:52, f:12,
+      steps:["Mix ½ cup ragi flour with ¼ cup water to a smooth paste.","Boil 1 cup milk. Add ragi paste slowly, stirring constantly. Cook 5 min on low.","Add jaggery, stir until dissolved. Top with cashews."] },
+    lunch:{ title:"Dal Fry + Brown Rice + Onion Salad", items:"1 cup toor dal fry · ½ cup brown rice · sliced onion + lemon salad", cal:430, p:22, c:60, f:10,
+      steps:["Pressure cook toor dal with turmeric (2 whistles).","Heat oil, add cumin, dry red chilli, onion, tomato, garlic. Fry well. Add spices.","Pour over dal. Simmer 5 min.","Thinly slice onion, add lemon juice + salt + green chilli. Serve alongside."] },
+    dinner:{ title:"Chicken Stir-fry + Capsicum + 2 Rotis", items:"100g chicken strips · capsicum + onion stir-fry · 2 wheat rotis", cal:420, p:36, c:36, f:14,
+      steps:["Cut chicken into thin strips. Season with soy sauce (½ tsp), pepper, ginger-garlic paste.","Heat 1 tsp oil on high. Add chicken, stir-fry 5-6 min until golden.","Add sliced capsicum + onion. Stir-fry 3 more min. Add salt if needed.","Serve with rotis."] },
+    snacks:["Handful walnuts (100 kcal)","1 pear (80 kcal)","Buttermilk (60 kcal)"],
+    snackCal:240, totalCal:1460, totalP:108, totalC:148, totalF:36,
+    tip:"Ragi is high in calcium and iron — great for women. Make ragi porridge in bulk for the week." },
+
+  { day:5, name:"Friday", theme:"Light & Easy", week:1,
+    breakfast:{ title:"Overnight Oats with Chia Seeds", items:"½ cup oats · 1 tbsp chia seeds · ½ cup curd · 1 tbsp honey · fresh fruit", cal:350, p:16, c:50, f:10,
+      steps:["The night before: mix oats + chia seeds + curd + honey in a jar. Add diced fruit.","Refrigerate overnight. Eat cold in the morning — no cooking needed!"] },
+    lunch:{ title:"Egg Curry + Brown Rice", items:"2 boiled eggs in light tomato curry · ½ cup brown rice · salad", cal:440, p:26, c:48, f:14,
+      steps:["Hard boil 2 eggs. Halve them.","Heat oil, add onion, ginger-garlic, tomato. Cook 5 min. Add chilli, coriander, garam masala + ½ cup water.","Add halved eggs. Simmer 5 min. Serve with rice and a side salad."] },
+    dinner:{ title:"Moong Dal Chilla + Curd", items:"3 moong dal chillas · ½ cup curd", cal:380, p:22, c:44, f:12,
+      steps:["Soak moong dal 4 hrs. Grind with water to a smooth batter. Add salt, green chilli, ginger.","Heat non-stick pan with ½ tsp oil. Pour small ladle of batter. Spread thin. Cook 3 min each side.","Make 3 chillas. Serve with curd."] },
+    snacks:["1 boiled egg (78 kcal)","1 apple (80 kcal)","Green tea (0 kcal)"],
+    snackCal:158, totalCal:1328, totalP:106, totalC:142, totalF:36,
+    tip:"Friday gym day! Have a banana before workout and curd after for quick recovery." },
+
+  { day:6, name:"Saturday", theme:"Weekend Prep Day", week:1,
+    breakfast:{ title:"Poha with Peanuts", items:"1 cup thick poha · ½ cup peas · peanuts · lemon + curry leaves", cal:360, p:12, c:56, f:10,
+      steps:["Rinse poha in a strainer, let it soften 5 min. Don't soak too long.","Heat oil, add mustard seeds, curry leaves, green chilli, onion. Add peas. Cook 3 min.","Add poha, turmeric, salt, lemon juice. Mix gently. Add roasted peanuts. Done."] },
+    lunch:{ title:"Chole + 2 Rotis + Onion Salad", items:"¾ cup chole (chickpea) curry · 2 wheat rotis · salad", cal:450, p:20, c:64, f:12,
+      steps:["Soak and pressure cook chickpeas (or use canned — rinse well).","Heat oil, add cumin, bay leaf, onion, ginger-garlic paste. Cook 5 min.","Add tomato puree, chana masala, chilli, salt. Cook 5 min. Add chickpeas + water. Simmer 10 min.","Serve with rotis and raw onion-lemon salad."] },
+    dinner:{ title:"Grilled Paneer + Bhindi Sabzi + Roti", items:"80g grilled paneer · bhindi (okra) sabzi · 1 roti", cal:430, p:22, c:38, f:20,
+      steps:["Cut paneer in thick slabs. Marinate with chilli powder, cumin, salt, little oil. Grill in pan 3 min per side.","Wash and dry bhindi well (wet bhindi gets slimy). Slice. Heat oil, add onion, cook 2 min. Add bhindi on HIGH heat. Stir often for 10-12 min until crisp. Add spices.","Serve together with roti."] },
+    snacks:["Mixed fruits bowl (100 kcal)","5 walnut halves (90 kcal)"],
+    snackCal:190, totalCal:1430, totalP:108, totalC:158, totalF:42,
+    tip:"Saturday is a good day to prep for the week: cook a big batch of brown rice and dal." },
+
+  { day:7, name:"Sunday", theme:"Rest & Refuel", week:1,
+    breakfast:{ title:"Egg Veggie Omelette + 1 Toast", items:"3 eggs omelette with mushrooms + capsicum · 1 multigrain toast", cal:370, p:26, c:24, f:18,
+      steps:["Beat 3 eggs with salt, pepper. Chop mushrooms and capsicum finely.","Heat ½ tsp oil in pan. Add veggies, cook 2 min. Pour eggs over. Cook covered on low for 3 min.","Fold omelette. Serve with 1 multigrain toast."] },
+    lunch:{ title:"Sambar Rice + Papad", items:"1 cup sambar rice (mixed together) · 1 small papad", cal:440, p:18, c:72, f:8,
+      steps:["Make fresh sambar (mustard, curry leaves, onion, tomato, toor dal, tamarind, sambar powder).","Mix warm rice into sambar generously. Add a drop of ghee if desired.","Roast papad on gas flame directly. Serve alongside."] },
+    dinner:{ title:"Lemon Chicken + Steamed Vegetables", items:"120g lemon herb chicken · 1 cup steamed mixed vegetables · 1 roti", cal:400, p:38, c:32, f:14,
+      steps:["Marinate chicken with lemon juice, garlic, herbs, salt, pepper for 30 min.","Cook in oven at 200°C for 20 min or pan-grill 5-6 min per side.","Steam broccoli, carrots, beans 5 min. Season with salt and lemon.","Serve with roti."] },
+    snacks:["Curd with seeds (90 kcal)","1 guava (80 kcal)","Handful roasted chana (80 kcal)"],
+    snackCal:250, totalCal:1460, totalP:112, totalC:128, totalF:40,
+    tip:"Sunday rest day — drop about 100 kcal by skipping one snack. Walk 20 min instead of gym." },
+
+  // WEEK 2
+  { day:8, name:"Monday", theme:"New Week Energy", week:2,
+    breakfast:{ title:"Sprouts Poha with Boiled Egg", items:"1 cup thin poha + ½ cup sprouts · 2 boiled eggs", cal:360, p:26, c:44, f:10,
+      steps:["Rinse poha, let soften. Heat oil, add cumin, onion, green chilli. Add moong sprouts, cook 3 min.","Add poha, salt, turmeric, lemon. Mix gently.","Serve with 2 boiled eggs on the side."] },
+    lunch:{ title:"Fish Curry + Brown Rice", items:"120g fish curry (light coconut base) · ½ cup brown rice", cal:440, p:36, c:44, f:14,
+      steps:["Heat oil. Add mustard, curry leaves, onion, tomato, green chilli, ginger-garlic.","Add fish curry powder + 1 tbsp coconut milk + water. Simmer 5 min.","Add fish pieces. Cook 8-10 min on medium until fish is done.","Serve with brown rice."] },
+    dinner:{ title:"Dal Palak + 2 Rotis", items:"1 cup palak toor dal · 2 small wheat rotis", cal:410, p:22, c:54, f:10,
+      steps:["Cook toor dal with turmeric in pressure cooker.","Blanch spinach 2 min, blend roughly. Heat oil, add cumin, onion, garlic, tomato. Add spices. Add dal + spinach puree. Simmer 5 min.","Serve hot with rotis."] },
+    snacks:["Fruit chaat small bowl (90 kcal)","Roasted pumpkin seeds (100 kcal)","Buttermilk (60 kcal)"],
+    snackCal:250, totalCal:1460, totalP:114, totalC:142, totalF:34,
+    tip:"Week 2 starts. Check your weight this morning and track progress." },
+
+  { day:9, name:"Tuesday", theme:"Protein Power", week:2,
+    breakfast:{ title:"Greek Yogurt Parfait", items:"1 cup Greek yogurt · ½ cup granola (low sugar) · mixed berries", cal:340, p:20, c:44, f:8,
+      steps:["Layer Greek yogurt in a bowl.","Top with granola and fresh/frozen berries.","Eat immediately or prep the night before (skip granola if prepping to avoid sogginess)."] },
+    lunch:{ title:"Egg Rice Bowl + Cucumber Raita", items:"2 egg bhurji over ½ cup brown rice · cucumber raita", cal:430, p:26, c:46, f:14,
+      steps:["Beat 2 eggs. Heat oil, add onion, tomato, chilli, spices. Add beaten eggs. Scramble well.","Make raita: curd + grated cucumber + cumin + salt.","Serve bhurji over rice with raita."] },
+    dinner:{ title:"Chicken Keema + Peas + 2 Rotis", items:"100g chicken keema with peas · 2 rotis", cal:430, p:36, c:36, f:16,
+      steps:["Heat oil. Add onion, ginger-garlic. Cook 3 min. Add tomato, all spices. Cook 3 min.","Add chicken mince. Cook on high, breaking lumps, 8 min. Add peas. Cook 5 more min.","Serve with rotis."] },
+    snacks:["1 boiled egg (78 kcal)","1 pear (80 kcal)","Green tea (0 kcal)"],
+    snackCal:158, totalCal:1358, totalP:112, totalC:126, totalF:38,
+    tip:"Chicken keema cooks fastest of all proteins. Great for busy evenings." },
+
+  { day:10, name:"Wednesday", theme:"Midweek Balance", week:2,
+    breakfast:{ title:"Vegetable Upma", items:"1 cup semolina upma with mixed vegetables · 1 boiled egg", cal:360, p:16, c:54, f:10,
+      steps:["Dry roast ½ cup sooji on medium until light golden. Set aside.","Heat oil, add mustard, curry leaves, onion, ginger, mixed veg. Cook 3 min. Add 1.5 cups boiling water + salt.","Add roasted sooji slowly, stirring. Cook 3 min until thick. Serve with egg."] },
+    lunch:{ title:"Grilled Chicken Wrap", items:"100g grilled chicken · 1 whole wheat wrap · lettuce, tomato, curd sauce", cal:440, p:38, c:38, f:14,
+      steps:["Grill spiced chicken breast. Slice thin.","Warm wrap on pan. Spread 1 tbsp curd mixed with garlic powder on wrap.","Add chicken slices, tomato, lettuce. Roll tight. Eat fresh."] },
+    dinner:{ title:"Sambar + Steamed Rice + Papad", items:"1 cup sambar · ½ cup rice · 1 papad · pickle", cal:400, p:16, c:68, f:8,
+      steps:["Make sambar from scratch or use Aachi/MTR mix with fresh tomato and drumstick.","Serve over steamed rice with roasted papad and a small pickle."] },
+    snacks:["Apple slices + peanut butter (120 kcal)","Buttermilk (60 kcal)","Handful almonds (70 kcal)"],
+    snackCal:250, totalCal:1450, totalP:108, totalC:160, totalF:32,
+    tip:"Wednesday gym day! Eat carbs at lunch for energy. Soup for dinner keeps it light." },
+
+  { day:11, name:"Thursday", theme:"Bone & Strength Day", week:2,
+    breakfast:{ title:"Milk Oats with Flaxseeds", items:"½ cup oats cooked in milk · 1 tbsp flaxseeds · 1 banana", cal:360, p:16, c:52, f:12,
+      steps:["Heat 1 cup low-fat milk. Add oats, cook stirring 5 min.","Stir in flaxseeds and top with sliced banana.","Optionally add a pinch of cardamom powder."] },
+    lunch:{ title:"Paneer Tikka + Jeera Rice", items:"80g paneer tikka · ½ cup jeera rice · mint chutney", cal:450, p:24, c:48, f:18,
+      steps:["Cube paneer, marinate in curd + tikka masala + lemon 15 min. Cook in non-stick pan or oven until charred.","Cook ½ cup rice normally, add cumin seeds to the boiling water.","Serve with fresh mint chutney (blend mint + coriander + green chilli + lemon)."] },
+    dinner:{ title:"Egg Drop Soup + 2 Rotis", items:"2 eggs in vegetable clear soup · 2 small rotis", cal:380, p:22, c:40, f:14,
+      steps:["Boil 2 cups water/vegetable stock with garlic, ginger, carrot, beans, salt, pepper.","Beat 2 eggs. Slowly drizzle into simmering soup while stirring to create ribbons.","Add spring onion, soy sauce ½ tsp. Serve with rotis."] },
+    snacks:["1 guava (80 kcal)","10 almonds (70 kcal)","1 cup curd (90 kcal)"],
+    snackCal:240, totalCal:1430, totalP:108, totalC:140, totalF:44,
+    tip:"Flaxseeds and paneer are great for bone health — especially important for women." },
+
+  { day:12, name:"Friday", theme:"End-of-Week Light", week:2,
+    breakfast:{ title:"Dosa (2) + Tomato Chutney + Egg", items:"2 thin dosas (batter from store) · tomato chutney · 1 egg omelette", cal:370, p:16, c:52, f:10,
+      steps:["Heat non-stick pan well. Pour ladle of batter, spread thin in circles. Cook till crisp.","Make 2 dosas. Make a thin egg omelette separately.","Serve with tomato chutney (blend tomato, red chilli, garlic, salt — no cooking needed)."] },
+    lunch:{ title:"Tuna Salad Bowl", items:"1 can tuna (in water) · mixed greens · cherry tomatoes · lemon dressing · 1 slice brown bread", cal:380, p:38, c:28, f:10,
+      steps:["Drain and flake canned tuna.","Toss with lettuce, sliced tomatoes, cucumber. Add lemon juice + salt + pepper.","Serve with 1 slice brown bread."] },
+    dinner:{ title:"Mixed Dal + Roti + Bhindi", items:"½ cup masoor + ½ cup moong dal · bhindi sabzi · 2 rotis", cal:420, p:22, c:56, f:10,
+      steps:["Cook both dals together in pressure cooker. Make tadka with oil, cumin, onion, tomato, spices.","Bhindi: dry, slice, cook on HIGH heat with onion 10-12 min without lid until crisp.","Serve together with rotis."] },
+    snacks:["1 orange (60 kcal)","Greek yogurt (100 kcal)","Roasted chana (80 kcal)"],
+    snackCal:240, totalCal:1410, totalP:112, totalC:136, totalF:30,
+    tip:"Friday is a gym day. Tuna for lunch gives a huge protein hit — great pre-weekend fuel." },
+
+  { day:13, name:"Saturday", theme:"Weekend Special", week:2,
+    breakfast:{ title:"Banana Oat Pancakes", items:"½ cup oats blended + 1 banana + 2 eggs · honey", cal:360, p:18, c:48, f:12,
+      steps:["Blend ½ cup oats to flour. Mash 1 banana. Mix with 2 eggs and a pinch of salt.","Heat non-stick pan with ½ tsp oil. Pour small rounds. Cook 2-3 min per side.","Makes 4-5 small pancakes. Drizzle honey. No syrup needed — banana is sweet enough."] },
+    lunch:{ title:"Chicken Biryani (Light)", items:"100g chicken + ½ cup basmati rice biryani · raita", cal:460, p:34, c:52, f:14,
+      steps:["Marinate chicken with curd, biryani masala, saffron, salt 30 min.","Layer parboiled rice over chicken in a pot. Seal with lid, cook on low flame 20 min (dum).","Serve with cucumber raita."] },
+    dinner:{ title:"Veg Clear Soup + Egg Bhurji + Toast", items:"1 bowl vegetable clear soup · 2-egg bhurji · 1 multigrain toast", cal:360, p:22, c:32, f:14,
+      steps:["Boil vegetables in water with pepper and salt for 15 min. Strain or eat as is.","Make egg bhurji as usual.","Serve with 1 slice toast."] },
+    snacks:["Mixed nuts small pack (120 kcal)","1 apple (80 kcal)"],
+    snackCal:200, totalCal:1380, totalP:110, totalC:132, totalF:40,
+    tip:"Light biryani is okay on Saturday — it's one meal, not three. Keep dinner very light to compensate." },
+
+  { day:14, name:"Sunday", theme:"Week 2 Complete!", week:2,
+    breakfast:{ title:"Idli Upma (Leftover Idlis)", items:"3 leftover idlis crumbled + tempering + peanuts", cal:320, p:10, c:50, f:8,
+      steps:["Crumble leftover idlis with hands.","Heat oil, add mustard, curry leaves, onion, green chilli. Add idli pieces. Mix and fry 5 min.","Add salt, lemon, peanuts. Toss well. Quick and zero-waste!"] },
+    lunch:{ title:"Chana Dal + Bottle Gourd Sabzi + 2 Rotis", items:"1 cup chana dal · lauki sabzi · 2 rotis", cal:430, p:20, c:62, f:10,
+      steps:["Cook chana dal in pressure cooker. Make tempering.","Peel and dice lauki (bottle gourd). Cook with onion, tomato, cumin, turmeric, salt. Cover and cook 8 min.","Serve together with rotis."] },
+    dinner:{ title:"Egg Fried Rice (Light)", items:"2 eggs · ½ cup leftover brown rice · mixed vegetables · soy sauce", cal:380, p:22, c:44, f:14,
+      steps:["Heat 1 tsp oil in wok/pan on HIGH. Add minced garlic.","Add diced carrots, capsicum, beans. Stir-fry 3 min.","Push to side, add eggs, scramble. Mix everything. Add rice, soy sauce (1 tsp), pepper.","Stir-fry together 3 min."] },
+    snacks:["1 banana (90 kcal)","Curd with flaxseeds (80 kcal)","Green tea (0 kcal)"],
+    snackCal:170, totalCal:1300, totalP:102, totalC:156, totalF:32,
+    tip:"End of Week 2 — weigh yourself tomorrow morning. You should see 1.5-2 kg change." },
+
+  // WEEK 3
+  { day:15, name:"Monday", theme:"Halfway Mark!", week:3,
+    breakfast:{ title:"Boiled Egg Avocado Toast", items:"2 boiled eggs · 1 slice multigrain toast · ½ avocado mashed · salt + pepper", cal:370, p:20, c:28, f:20,
+      steps:["Toast 1 slice multigrain bread. Mash ½ avocado with salt, pepper, lemon.","Spread on toast. Top with 2 sliced boiled eggs.","Sprinkle chilli flakes if desired."] },
+    lunch:{ title:"Rajma + Jeera Rice + Raita", items:"¾ cup rajma · ½ cup jeera rice · raita", cal:450, p:20, c:66, f:10,
+      steps:["Make rajma as practiced in Week 1.","Add cumin seeds to rice while cooking for flavour.","Raita: curd + cucumber + pinch cumin + salt."] },
+    dinner:{ title:"Grilled Chicken + Roasted Sweet Potato", items:"120g grilled chicken · 1 medium sweet potato roasted · salad", cal:400, p:36, c:38, f:12,
+      steps:["Cut sweet potato in wedges. Toss with ½ tsp oil, salt, chilli flakes. Roast in oven 200°C 20 min or air-fry 15 min.","Grill chicken breast with lemon, garlic, herbs.","Serve with a simple cucumber-tomato salad."] },
+    snacks:["Handful trail mix (110 kcal)","1 orange (60 kcal)","Buttermilk (60 kcal)"],
+    snackCal:230, totalCal:1450, totalP:112, totalC:132, totalF:42,
+    tip:"You're halfway! Sweet potato is a great complex carb — keeps you full and energised." },
+
+  { day:16, name:"Tuesday", theme:"Plant Protein Day", week:3,
+    breakfast:{ title:"Moong Dal Chilla + Curd", items:"3 moong dal chillas (soaked dal batter) · ½ cup curd", cal:360, p:22, c:44, f:10,
+      steps:["Soak moong dal 4 hrs or overnight. Grind with water + salt + ginger + green chilli to smooth batter.","Heat pan with ½ tsp oil. Pour small ladles, spread thin. Cook 3 min per side.","Serve with curd."] },
+    lunch:{ title:"Soya Chunks Curry + Rice", items:"½ cup soya chunks curry · ½ cup brown rice", cal:440, p:32, c:50, f:10,
+      steps:["Boil soya chunks 5 min, squeeze out water.","Heat oil, add onion, ginger-garlic, tomato, all spices. Cook 5 min. Add soya chunks + ½ cup water.","Simmer 8 min. Serve with brown rice."] },
+    dinner:{ title:"Masoor Dal Soup + 2 Rotis", items:"1 cup masoor dal soup style · 2 rotis", cal:400, p:20, c:56, f:10,
+      steps:["Cook masoor dal thin (more water) — soup consistency.","Temper with garlic, cumin, tomato, chilli. Mix in.","Add fresh coriander, lemon. Serve with rotis."] },
+    snacks:["Roasted edamame (90 kcal)","1 apple (80 kcal)","Greek yogurt small (100 kcal)"],
+    snackCal:270, totalCal:1470, totalP:114, totalC:150, totalF:30,
+    tip:"Soya chunks have more protein per gram than chicken — great vegetarian swap." },
+
+  { day:17, name:"Wednesday", theme:"Gym Day Fuel", week:3,
+    breakfast:{ title:"Protein Oats (Savory)", items:"½ cup oats + 1 egg cooked in · vegetables · salt + pepper", cal:340, p:20, c:44, f:10,
+      steps:["Heat ½ tsp oil. Add diced onion, tomato, capsicum. Cook 2 min.","Add ½ cup oats + 1 cup water/stock. Stir. Crack an egg in, stir fast.","Cook 4 min stirring until thick. Add salt + pepper. Unusual but very filling!"] },
+    lunch:{ title:"Tandoori Chicken + Roti + Salad", items:"120g tandoori chicken · 2 rotis · onion lemon salad", cal:460, p:40, c:36, f:16,
+      steps:["Marinate chicken with curd, tandoori masala, lemon, salt at least 2 hrs (or overnight).","Grill in pan on high heat or oven at 220°C for 20 min, turning once.","Serve with rotis and raw onion rings soaked in lemon juice."] },
+    dinner:{ title:"Palak Paneer + Roti", items:"80g paneer in palak gravy · 2 small rotis", cal:420, p:22, c:36, f:20,
+      steps:["Blanch 2 cups spinach 2 min. Blend smooth.","Heat oil, add onion, ginger-garlic, tomato, spices. Cook 5 min. Add spinach puree + cubed paneer.","Simmer 5 min. Add a drop of cream if you want (optional). Serve with rotis."] },
+    snacks:["1 banana pre-workout (90 kcal)","Curd post-workout (90 kcal)"],
+    snackCal:180, totalCal:1400, totalP:116, totalC:116, totalF:46,
+    tip:"Gym Wednesday. Have the banana 1 hr before. Eat dinner within 1 hr post-workout." },
+
+  { day:18, name:"Thursday", theme:"Low Carb Day", week:3,
+    breakfast:{ title:"Egg White Omelette with Cheese", items:"3 egg whites + 1 yolk omelette · 1 slice cheese · mushrooms", cal:300, p:26, c:8, f:16,
+      steps:["Separate 3 eggs, keep 1 yolk. Beat together with salt + pepper.","Heat pan with ½ tsp oil. Sauté sliced mushrooms 2 min. Add egg mix. Cook covered 3 min.","Place 1 cheese slice. Fold. Serve."] },
+    lunch:{ title:"Chicken Salad Bowl (No Rice)", items:"120g grilled chicken · roasted vegetables · greens · olive oil dressing", cal:380, p:40, c:18, f:18,
+      steps:["Grill chicken. Slice.","Roast capsicum, broccoli, zucchini in oven with ½ tsp oil + salt 15 min.","Toss all with leafy greens. Dress with lemon + ½ tsp olive oil."] },
+    dinner:{ title:"Egg Curry (Light) + 1 Roti", items:"2 eggs in tomato onion curry · 1 roti only", cal:360, p:22, c:28, f:18,
+      steps:["Make a simple tomato-onion masala. Add boiled halved eggs. Simmer 5 min.","Keep gravy light and thin. Serve with just 1 roti."] },
+    snacks:["Handful almonds + walnuts (130 kcal)","1 cucumber sliced + hummus (90 kcal)","Green tea (0 kcal)"],
+    snackCal:220, totalCal:1260, totalP:118, totalC:54, totalF:52,
+    tip:"Lower carb day to accelerate fat loss this week. Feel free to eat this way 1-2x per week." },
+
+  { day:19, name:"Friday", theme:"Feel Good Friday", week:3,
+    breakfast:{ title:"Uttapam with Vegetables", items:"2 thick uttapams with onion, tomato, carrot topping · sambar", cal:360, p:12, c:58, f:8,
+      steps:["Use same idli batter. Pour thick on pan. Spread chopped onion, tomato, grated carrot on top.","Cook covered on low 4 min, flip, cook 2 min more.","Serve with sambar."] },
+    lunch:{ title:"Fish Tikka + Salad + 1 Roti", items:"120g fish tikka · green salad · 1 roti", cal:400, p:36, c:28, f:16,
+      steps:["Marinate firm fish cubes in curd, tikka masala, lemon, salt.","Pan-fry or oven-cook at 200°C 15 min.","Serve with crunchy salad and 1 roti."] },
+    dinner:{ title:"Dal Makhani (Light) + 2 Rotis", items:"¾ cup dal makhani (no cream) · 2 rotis", cal:410, p:18, c:56, f:12,
+      steps:["Soak and cook black dal + rajma together.","Make masala with onion, tomato, ginger-garlic, butter (just ½ tsp), spices.","Simmer dal in masala 15 min. Skip cream — it's rich enough.","Serve with rotis."] },
+    snacks:["1 banana (90 kcal)","Curd (90 kcal)","Roasted chana (80 kcal)"],
+    snackCal:260, totalCal:1430, totalP:112, totalC:142, totalF:36,
+    tip:"You're 3 weeks in. Take a progress photo today — changes are visible now." },
+
+  { day:20, name:"Saturday", theme:"Active Saturday", week:3,
+    breakfast:{ title:"Ragi Dosa + Egg Scramble", items:"2 ragi dosas (ragi + rice flour batter) · 2-egg scramble", cal:360, p:20, c:46, f:12,
+      steps:["Mix ragi flour + rice flour 1:1, add water to thin batter consistency. Add salt.","Cook thin dosas on non-stick pan.","Make egg scramble separately. Serve together."] },
+    lunch:{ title:"Mutton Keema (Small Portion) + Rice", items:"80g mutton keema with peas · ½ cup rice", cal:470, p:30, c:44, f:18,
+      steps:["Heat oil. Add whole spices, onion, ginger-garlic. Brown well.","Add tomato, all spices, cook 5 min. Add mutton mince.","Cook on medium 20 min stirring often. Add peas, cook 5 min. Serve with rice."] },
+    dinner:{ title:"Tomato Egg Drop Soup + Toast", items:"2-egg drop soup · 1 multigrain toast", cal:300, p:18, c:26, f:12,
+      steps:["Heat oil, add garlic, then tomato puree. Cook 3 min.","Add stock or water + pepper + salt. Bring to boil.","Drizzle 2 beaten eggs while stirring. Add spring onion. Serve with toast."] },
+    snacks:["Fruit salad small (80 kcal)","Handful cashews (90 kcal)","Buttermilk (60 kcal)"],
+    snackCal:230, totalCal:1360, totalP:110, totalC:116, totalF:42,
+    tip:"Mutton once a week is fine — it's rich in iron and zinc which women need. Keep portion small." },
+
+  { day:21, name:"Sunday", theme:"Week 3 Complete!", week:3,
+    breakfast:{ title:"Vermicelli Upma with Egg", items:"½ cup semiya (vermicelli) upma · 1 boiled egg", cal:340, p:14, c:50, f:10,
+      steps:["Dry roast vermicelli till golden. Set aside.","Heat oil, add mustard, onion, carrot, peas, salt. Add 1 cup boiling water. Add vermicelli.","Cook covered 5 min until water absorbed. Serve with boiled egg."] },
+    lunch:{ title:"Chole Bhature (1 bhatura only)", items:"¾ cup chole · 1 small bhatura · raita", cal:480, p:18, c:70, f:16,
+      steps:["Make chole normally.","Keep to just 1 bhatura as a Sunday treat. Make small size.","Balance with a large raita and salad."] },
+    dinner:{ title:"Light Vegetable Khichdi", items:"½ cup rice + ¼ cup dal cooked together with vegetables", cal:360, p:14, c:58, f:8,
+      steps:["Pressure cook rice + moong dal + vegetables (carrot, peas, potato) together with turmeric, cumin, salt. 2-3 whistles.","Temper with ghee (½ tsp), mustard, cumin.","Eat soft and comforting. Perfect Sunday night dinner."] },
+    snacks:["1 apple (80 kcal)","10 almonds (70 kcal)","Curd small (80 kcal)"],
+    snackCal:230, totalCal:1410, totalP:102, totalC:178, totalF:34,
+    tip:"Sunday indulgence kept controlled. Khichdi for dinner resets everything. Well done on Week 3!" },
+
+  // WEEK 4
+  { day:22, name:"Monday", theme:"Final Week — Push!", week:4,
+    breakfast:{ title:"High-Protein Oats Bowl", items:"½ cup oats + 1 scoop protein or 2 eggs + banana + flaxseeds", cal:380, p:28, c:46, f:10,
+      steps:["Cook oats in 1 cup water. While hot, mix in 2 beaten eggs and stir vigorously (they cook from the heat).","Top with sliced banana and 1 tbsp flaxseeds.","Or use a protein shake stirred in instead of eggs."] },
+    lunch:{ title:"Grilled Chicken Salad (Large)", items:"130g grilled chicken · roasted veg · leafy greens · olive oil + lemon dressing", cal:420, p:42, c:22, f:18,
+      steps:["Grill spiced chicken. Roast zucchini, capsicum, broccoli.","Arrange on leafy greens. Dress with lemon + ½ tsp olive oil.","Eat a LARGE portion — this is intentionally high volume, low calorie."] },
+    dinner:{ title:"Dal + Methi Sabzi + 2 Rotis", items:"1 cup moong dal · methi (fenugreek) leaves sabzi · 2 rotis", cal:400, p:20, c:56, f:10,
+      steps:["Cook dal as usual.","Wash methi leaves well. Heat oil, add mustard, onion, garlic. Add methi leaves.","Sauté on medium 5-6 min with salt, turmeric, chilli. Slight bitterness is normal and healthy.","Serve with dal and rotis."] },
+    snacks:["Greek yogurt (100 kcal)","Walnuts 5 halves (90 kcal)","1 guava (80 kcal)"],
+    snackCal:270, totalCal:1470, totalP:116, totalC:124, totalF:38,
+    tip:"Final week. Stay consistent. Don't change anything drastically — just keep the plan going." },
+
+  { day:23, name:"Tuesday", theme:"Clean Eating", week:4,
+    breakfast:{ title:"Egg Muffins (Batch Cooked)", items:"4 mini egg muffins with spinach + cheese (baked)", cal:320, p:24, c:6, f:22,
+      steps:["Beat 4 eggs with salt, pepper, chilli flakes. Add chopped spinach + 1 tbsp grated cheese.","Pour into greased muffin tray. Bake at 180°C 15-18 min.","Makes 4 muffins. Eat all 4 today. Make a dozen on Sunday for the week."] },
+    lunch:{ title:"Fish Curry + Brown Rice", items:"120g light fish curry · ½ cup brown rice", cal:440, p:36, c:44, f:14,
+      steps:["Heat oil, add mustard, curry leaves, onion, tomato, fish curry powder.","Add fish + little water. Cook 10 min on medium.","Serve with rice."] },
+    dinner:{ title:"Chicken Soup + Roti + Sabzi", items:"Bowl clear chicken soup · aloo gobi sabzi · 1 roti", cal:400, p:32, c:36, f:14,
+      steps:["Make clear chicken soup as in Day 3 recipe.","Aloo gobi: heat oil, add cumin, onion, potato cubes + cauliflower florets. Add turmeric, chilli, coriander. Cook covered 10-12 min stirring once.","Serve soup first then sabzi + roti."] },
+    snacks:["1 apple (80 kcal)","Roasted chana (80 kcal)","Curd (90 kcal)"],
+    snackCal:250, totalCal:1410, totalP:116, totalC:86, totalF:50,
+    tip:"Aloo gobi is one of the easiest sabzis — no water needed, just steam in its own moisture." },
+
+  { day:24, name:"Wednesday", theme:"Gym Day Strong", week:4,
+    breakfast:{ title:"Peanut Butter Banana Smoothie", items:"1 banana · 1 tbsp peanut butter · 1 cup low-fat milk · 1 tsp honey", cal:360, p:16, c:52, f:12,
+      steps:["Blend all ingredients together until smooth.","Drink immediately — great on the go!","Add a pinch of cinnamon for flavour."] },
+    lunch:{ title:"Paneer Bhurji + Dal + Roti", items:"60g paneer bhurji · ½ cup dal · 2 rotis (high protein combo)", cal:470, p:30, c:48, f:18,
+      steps:["Make paneer bhurji and dal separately.","Serve both together — combining the two gives a complete amino acid profile.","Eat with 2 rotis."] },
+    dinner:{ title:"Baked Egg in Tomato (Shakshuka Light)", items:"2 eggs baked in spiced tomato sauce · 1 roti", cal:350, p:20, c:26, f:18,
+      steps:["Sauté garlic, onion, chilli, capsicum in oven-safe pan. Add tomato puree + spices.","Make 2 wells in sauce. Crack an egg in each. Cover and cook 5-7 min until whites set.","Serve with roti."] },
+    snacks:["Banana pre-workout (90 kcal)","Boiled egg post-workout (78 kcal)","Green tea (0 kcal)"],
+    snackCal:168, totalCal:1348, totalP:112, totalC:126, totalF:48,
+    tip:"Last gym Wednesday of the plan! Give it everything — you're almost there." },
+
+  { day:25, name:"Thursday", theme:"Almost There!", week:4,
+    breakfast:{ title:"Idli + Vegetable Sambar + Egg", items:"3 idlis · fresh sambar with vegetables · 1 boiled egg", cal:360, p:20, c:50, f:8,
+      steps:["Steam idlis fresh or from stored batter.","Make vegetable-rich sambar: add drumstick, carrot, beans for nutrition boost.","Serve with boiled egg."] },
+    lunch:{ title:"Chicken Rice Bowl (Teriyaki Style)", items:"100g chicken · ½ cup rice · steamed broccoli · light soy marinade", cal:430, p:38, c:44, f:12,
+      steps:["Marinate chicken in soy (1 tsp) + honey (½ tsp) + garlic + ginger.","Pan grill 5 min per side.","Serve over rice with steamed broccoli on side."] },
+    dinner:{ title:"Moong Dal Khichdi + Pickle", items:"½ cup rice + ½ cup moong dal khichdi · small pickle", cal:370, p:16, c:58, f:8,
+      steps:["Pressure cook rice + moong dal + cumin + turmeric + salt 3 whistles.","Temper with ½ tsp ghee + cumin.","Serve light and warm. Pickle adds flavour without calories."] },
+    snacks:["Mixed fruit (90 kcal)","Almonds 10 (70 kcal)","Buttermilk (60 kcal)"],
+    snackCal:220, totalCal:1380, totalP:114, totalC:152, totalF:28,
+    tip:"Broccoli is a fat-loss superfood — try to include it 3x this week." },
+
+  { day:26, name:"Friday", theme:"Final Friday!", week:4,
+    breakfast:{ title:"Vegetable Dalia (Broken Wheat)", items:"½ cup dalia cooked with mixed vegetables · 1 boiled egg", cal:340, p:16, c:52, f:8,
+      steps:["Dry roast ½ cup dalia 3 min. Heat oil, add cumin, onion, tomato, vegetables.","Add dalia + 1.5 cups water + salt. Cover and cook 12 min until soft.","Serve with boiled egg."] },
+    lunch:{ title:"Egg Salad Sandwich", items:"2 boiled eggs mashed with curd · 2 slices multigrain bread · cucumber", cal:380, p:24, c:40, f:12,
+      steps:["Mash 2 boiled eggs with 1 tbsp curd, mustard (optional), salt, pepper.","Spread generously on multigrain bread. Add cucumber slices.","Eat fresh."] },
+    dinner:{ title:"Palak Dal + Roti + Lauki Sabzi", items:"½ cup palak dal · lauki sabzi · 2 rotis", cal:400, p:20, c:54, f:12,
+      steps:["Make palak dal (spinach + toor dal + tadka).","Lauki sabzi: dice bottle gourd, cook with onion, tomato, cumin, turmeric 8 min.","Serve everything together."] },
+    snacks:["1 banana (90 kcal)","Roasted pumpkin seeds (100 kcal)","Green tea (0 kcal)"],
+    snackCal:190, totalCal:1310, totalP:110, totalC:146, totalF:32,
+    tip:"Last gym day of the 30-day plan! Celebrate with a great workout, not food." },
+
+  { day:27, name:"Saturday", theme:"Wind Down", week:4,
+    breakfast:{ title:"Semolina Dhokla + Curd", items:"4-5 pieces dhokla (steamed) · ½ cup curd", cal:330, p:12, c:50, f:8,
+      steps:["Mix ½ cup semolina + curd + salt + eno (½ tsp). Let sit 10 min.","Steam in greased plate 12 min. Temper with oil, mustard, green chilli, curry leaves.","Cool and cut. Serve with curd."] },
+    lunch:{ title:"Grilled Fish + Sweet Potato + Salad", items:"120g grilled fish · roasted sweet potato · green salad", cal:420, p:36, c:38, f:14,
+      steps:["Grill fish as practiced.","Roast sweet potato wedges with ½ tsp oil + chilli flakes at 200°C for 20 min.","Serve with fresh salad."] },
+    dinner:{ title:"Vegetable Clear Soup + Egg + 1 Roti", items:"Large bowl vegetable soup · 1 scrambled egg · 1 roti", cal:320, p:16, c:36, f:10,
+      steps:["Boil vegetables in stock with pepper, garlic, ginger 15 min.","Make 1-egg scramble on side.","Serve soup, then eat scramble with roti."] },
+    snacks:["1 orange (60 kcal)","Curd (90 kcal)","Handful walnuts (100 kcal)"],
+    snackCal:250, totalCal:1320, totalP:110, totalC:124, totalF:32,
+    tip:"Rest day. Walk 30 min. You've earned it but stay consistent on food." },
+
+  { day:28, name:"Sunday", theme:"30 Days Complete! 🎉", week:4,
+    breakfast:{ title:"Victory Breakfast — Masala Omelette + Dosa", items:"2-egg masala omelette · 1 thin dosa · chutney", cal:380, p:24, c:38, f:16,
+      steps:["Beat 2 eggs with onion, tomato, green chilli, coriander, salt, pepper.","Cook in pan as a thick omelette.","Make 1 thin dosa. Serve with coconut or tomato chutney."] },
+    lunch:{ title:"Celebratory Chole + Brown Rice", items:"1 cup chole · ½ cup brown rice · large onion salad", cal:450, p:20, c:66, f:12,
+      steps:["Make best-ever chole.","Serve with brown rice and a big fresh salad.","You've earned a satisfying meal!"] },
+    dinner:{ title:"Light Khichdi — Reset for Tomorrow", items:"Moong dal rice khichdi with vegetables", cal:350, p:14, c:56, f:8,
+      steps:["Pressure cook rice + dal + vegetables + turmeric + cumin.","Keep it simple and comforting.","This resets your system and keeps the next phase on track."] },
+    snacks:["Mixed fruit bowl (120 kcal)","Green tea (0 kcal)","Handful almonds (70 kcal)"],
+    snackCal:190, totalCal:1370, totalP:108, totalC:160, totalF:36,
+    tip:"🎉 You did it! Weigh yourself tomorrow morning. Continue with another 30-day plan or enter a maintenance phase. You've built the habits — now keep them." },
+
+  // Days 29 & 30 to round it out
+  { day:29, name:"Monday", theme:"Beyond 30 — Maintenance Start", week:4,
+    breakfast:{ title:"Oats Smoothie Bowl", items:"½ cup oats blended with curd + mango · topped with seeds", cal:350, p:14, c:54, f:10,
+      steps:["Blend rolled oats + ½ cup curd + ½ mango (fresh or frozen) until thick.","Pour into bowl. Top with pumpkin seeds, flaxseeds, sliced banana.","Eat with a spoon."] },
+    lunch:{ title:"Tuna Brown Rice Bowl", items:"Canned tuna (80g) · ½ cup brown rice · greens · lemon dressing", cal:380, p:34, c:42, f:8,
+      steps:["Drain canned tuna.","Toss greens with lemon juice, salt, pepper.","Layer rice, tuna, greens in bowl. Simple and fast."] },
+    dinner:{ title:"Dal Tadka + Gobi Sabzi + 2 Rotis", items:"1 cup toor dal tadka · cauliflower-pea sabzi · 2 rotis", cal:420, p:20, c:58, f:12,
+      steps:["Make toor dal with strong tadka (cumin, garlic, dry red chilli, butter ½ tsp).","Gobi-pea sabzi: heat oil, add cumin, onion, cauliflower florets, peas. Add dry masala. Cook covered 10 min.","Serve with rotis."] },
+    snacks:["1 apple (80 kcal)","Roasted chana (80 kcal)","Curd (90 kcal)"],
+    snackCal:250, totalCal:1400, totalP:108, totalC:154, totalF:30,
+    tip:"Day 29! You're now in maintenance habit mode. Increase calories by 100-150 if feeling low on energy." },
+
+  { day:30, name:"Tuesday", theme:"🏆 Day 30 — You Made It!", week:4,
+    breakfast:{ title:"Celebration Avocado Egg Toast", items:"2 eggs poached or fried · ½ avocado · multigrain toast · seeds", cal:380, p:22, c:28, f:22,
+      steps:["Toast multigrain bread. Mash avocado with lemon, salt, chilli flakes.","Fry or poach 2 eggs to your preference.","Top toast with avocado then eggs. Sprinkle seeds."] },
+    lunch:{ title:"Chicken Biryani (Proper!)", items:"100g chicken + ½ cup basmati biryani · raita · salad (your hard-earned celebration!)", cal:460, p:34, c:52, f:14,
+      steps:["Make proper biryani — this is your 30-day reward meal!","Marinate chicken well, layer with parboiled rice, dum cook 20 min.","Serve with raita and a large fresh salad."] },
+    dinner:{ title:"Light Moong Dal Soup + 1 Roti", items:"1 cup thin moong dal soup · 1 roti · light sabzi", cal:340, p:18, c:46, f:8,
+      steps:["Make thin, soupy moong dal — light and restorative after the biryani lunch.","Make a simple stir-fry sabzi from whatever is in the fridge.","Eat slowly and mindfully. You've completed 30 days."] },
+    snacks:["Mixed fruit bowl (100 kcal)","Handful cashews (90 kcal)","Green tea (0 kcal)"],
+    snackCal:190, totalCal:1370, totalP:110, totalC:126, totalF:44,
+    tip:"🏆 30 DAYS DONE! You have built strong, sustainable habits. Measure yourself, take photos, and celebrate. If you lost 5-8 kg, that's a huge achievement. Continue the same plan with slight calorie increase to 1,600 for maintenance." },
+];
+
+function renderAll() {
+  const container = document.getElementById('mainContent');
+  let html = '';
+
+  for (let w = 1; w <= 4; w++) {
+    const wInfo = WEEKS[w-1];
+    const weekDays = DAYS_DATA.filter(d => d.week === w);
+    html += `<div class="week-section ${w===1?'active':''}" id="week${w}">`;
+    html += `<div class="week-summary">
+      <div class="ws-icon">${['🌱','🔥','⚡','🏆'][w-1]}</div>
+      <div class="ws-text"><h3>${wInfo.title}</h3><p>${wInfo.desc}</p></div>
+    </div>`;
+
+    weekDays.forEach((d, idx) => {
+      const totalSnackCal = d.snackCal || 210;
+      html += `<div class="day-card" id="daycard-${d.day}">
+        <div class="day-header" onclick="toggleDay(${d.day})">
+          <div class="day-header-left">
+            <div class="day-num">D${d.day}</div>
+            <div>
+              <div class="day-name">${d.name} — ${d.theme}</div>
+              <div class="day-theme">${d.totalCal} kcal total</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div class="day-macro-row">
+              <span class="macro-pill mp-cal">${d.totalCal} kcal</span>
+              <span class="macro-pill mp-p">P ${d.totalP}g</span>
+              <span class="macro-pill mp-c">C ${d.totalC}g</span>
+              <span class="macro-pill mp-f">F ${d.totalF}g</span>
+            </div>
+            <span class="chevron">▾</span>
+          </div>
+        </div>
+        <div class="day-body" id="body-${d.day}">
+          <div class="meals-grid">
+            ${renderMeal(d.breakfast, 'Breakfast', d.day, 'b')}
+            ${renderMeal(d.lunch, 'Lunch', d.day, 'l')}
+            ${renderMeal(d.dinner, 'Dinner', d.day, 'd')}
+          </div>
+          <div class="meal-type-label" style="margin-bottom:6px;">Snacks — ${totalSnackCal} kcal</div>
+          <div class="snacks-row">${d.snacks.map(s => {
+            const parts = s.split('(');
+            return `<div class="snack-tag">${parts[0].trim()}<span>(${parts[1]}</span></div>`;
+          }).join('')}</div>
+          <div class="macro-summary">
+            <div class="macro-item"><div class="mval">${d.totalCal}</div><div class="munit">kcal</div><div class="mlab">CALORIES</div></div>
+            <div class="macro-item"><div class="mval">${d.totalP}g</div><div class="munit">protein</div><div class="mlab">PROTEIN</div></div>
+            <div class="macro-item"><div class="mval">${d.totalC}g</div><div class="munit">carbs</div><div class="mlab">CARBS</div></div>
+            <div class="macro-item"><div class="mval">${d.totalF}g</div><div class="munit">fat</div><div class="mlab">FAT</div></div>
+          </div>
+          ${d.tip ? `<div class="tip-box">💡 <strong>Tip:</strong> ${d.tip}</div>` : ''}
+        </div>
+      </div>`;
+    });
+
+    html += `<div class="tip-box" style="margin-bottom:1.5rem;background:#E4EFF8;border-color:#185FA5;color:#0C3C6A;">📋 <strong>Week ${w} Tip:</strong> ${wInfo.tip}</div>`;
+    html += `</div>`;
+  }
+
+  container.innerHTML = html;
+}
+
+function renderMeal(meal, type, dayId, mtype) {
+  const id = `recipe-${dayId}-${mtype}`;
+  const steps = meal.steps.map((s, i) => `<div class="recipe-step"><div class="step-num">${i+1}</div><div class="step-text">${s}</div></div>`).join('');
+  return `<div class="meal-box">
+    <div class="meal-type-label">${type}</div>
+    <div class="meal-title">${meal.title}</div>
+    <div class="meal-items">${meal.items.split(' · ').join('<br/>')}</div>
+    <span class="meal-cal-tag">${meal.cal} kcal</span>
+    <div class="meal-macro-row">
+      <span class="mm mm-p">P ${meal.p}g</span>
+      <span class="mm mm-c">C ${meal.c}g</span>
+      <span class="mm mm-f">F ${meal.f}g</span>
+    </div>
+    <button class="recipe-toggle" onclick="toggleRecipe('${id}', this)">▸ View Recipe</button>
+    <div class="recipe-box" id="${id}">${steps}</div>
+  </div>`;
+}
+
+function toggleDay(dayId) {
+  const card = document.getElementById(`daycard-${dayId}`);
+  card.classList.toggle('open');
+}
+
+function toggleRecipe(id, btn) {
+  const box = document.getElementById(id);
+  box.classList.toggle('open');
+  btn.textContent = box.classList.contains('open') ? '▾ Hide Recipe' : '▸ View Recipe';
+}
+
+function showWeek(w, btn) {
+  document.querySelectorAll('.week-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.week-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(`week${w}`).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+renderAll();
+</script>
+</body>
+</html>
